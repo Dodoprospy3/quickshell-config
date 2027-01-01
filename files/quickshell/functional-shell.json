@@ -1,0 +1,56 @@
+{
+    "detached": [
+    ],
+    "layoutOrder": [
+        "media",
+        "tray",
+        "kbd",
+        "audio",
+        "memory",
+        "cpu",
+        "network",
+        "battery"
+    ],
+    "positions": {
+        "audio": {
+            "x": 24,
+            "y": 302
+        },
+        "battery": {
+            "x": 24,
+            "y": 486
+        },
+        "clock": {
+            "x": 24,
+            "y": 118
+        },
+        "cpu": {
+            "x": 24,
+            "y": 394
+        },
+        "kbd": {
+            "x": 24,
+            "y": 256
+        },
+        "media": {
+            "x": 24,
+            "y": 164
+        },
+        "memory": {
+            "x": 24,
+            "y": 348
+        },
+        "network": {
+            "x": 24,
+            "y": 440
+        },
+        "tray": {
+            "x": 24,
+            "y": 210
+        },
+        "workspaces": {
+            "x": 24,
+            "y": 72
+        }
+    }
+}

@@ -1,0 +1,18 @@
+{
+    "accentCyan": "#076678",
+    "accentFoam": "#8ec07c",
+    "accentGlow": "#83a598",
+    "accentTeal": "#458588",
+    "animations": true,
+    "barHeight": 30,
+    "blur": true,
+    "borderSize": 0,
+    "gaps": 0,
+    "gapsIn": 0,
+    "hyprRounding": 0,
+    "inactiveOpacity": 1,
+    "mode": "dark",
+    "preset": "gruvbox",
+    "radius": 0,
+    "shadow": true
+}

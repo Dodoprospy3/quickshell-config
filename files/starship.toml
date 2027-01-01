@@ -1,0 +1,45 @@
+add_newline = false
+
+format = """$username@$hostname:$directory$git_branch$git_status$nix_shell$character"""
+
+[username]
+show_always = true
+style_user = "bold white"
+style_root = "bold red"
+format = "[$user]($style)"
+
+[hostname]
+ssh_only = false
+style = "bold white"
+format = "[@$hostname]($style)"
+
+[directory]
+style = "bold cyan"
+format = ":[$path]($style)"
+truncation_length = 0
+truncate_to_repo = false
+fish_style_pwd_dir_length = 0
+
+[git_branch]
+format = " [\\($branch](bold purple)"
+
+[git_status]
+format = "[$all_status$ahead_behind](bold red)[\\)](bold purple)"
+conflicted = "!"
+ahead = "+"
+behind = "-"
+diverged = "+-"
+untracked = "?"
+modified = "~"
+staged = "+"
+deleted = "-"
+
+[nix_shell]
+format = " [nix:$name](bold blue)"
+impure_msg = " impure"
+pure_msg = " pure"
+unknown_msg = ""
+
+[character]
+success_symbol = " [>](bold cyan)"
+error_symbol = " [>](bold red)"

@@ -1,0 +1,4 @@
+
+// Resolve the theme by name from rofi's own theme directory instead of a
+// hard-coded /nix/store path, so this survives rofi updates.
+@theme "transparent"

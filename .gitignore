@@ -1,0 +1,17 @@
+# Secrets — never commit these
+.env
+.ssh/
+files/opencode/service.json
+*.pem
+id_ed25519*
+id_rsa*
+
+# Editor / OS noise
+.DS_Store
+*~
+*.swp
+*.swo
+
+# Home Manager backup files
+*.backup
+*.backup.*
