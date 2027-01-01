@@ -112,7 +112,7 @@ ShellRoot {
     }
 
     Repeater {
-        model: ["workspaces", "clock", "media", "tray", "kbd", "audio", "memory", "cpu", "network", "battery"]
+        model: ["workspaces", "clock", "notify", "media", "weather", "clip", "tray", "kbd", "audio", "memory", "cpu", "network", "battery"]
         delegate: FloatingModule {
             required property string modelData
             shellState: appState

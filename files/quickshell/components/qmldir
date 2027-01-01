@@ -2,3 +2,4 @@ singleton Theme 1.0 Theme.qml
 ModuleDropTarget 1.0 ModuleDropTarget.qml
 ModuleContent 1.0 ModuleContent.qml
 ToolTipText 1.0 ToolTipText.qml
+VolumeSlider 1.0 VolumeSlider.qml

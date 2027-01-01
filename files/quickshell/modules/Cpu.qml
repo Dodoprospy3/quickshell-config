@@ -5,10 +5,30 @@ import "../components"
 
 Item {
     id: root
+    property var shellState: null
+    property bool inFloatingPanel: false
+    property bool localPopupOpen: false
     property real prevTotal: 0
     property real prevIdle: 0
     property int cpuPct: 0
     property bool ready: false
+
+    readonly property bool popupOpen: shellState ? shellState.activePopup === "sysmon" : localPopupOpen
+
+    function togglePopup() {
+        if (shellState) shellState.togglePopup("sysmon")
+        else localPopupOpen = !localPopupOpen
+    }
+
+    function closePopup() {
+        if (shellState) shellState.closePopups("sysmon")
+        else localPopupOpen = false
+    }
+
+    function activate(mouse) {
+        if (mouse && mouse.button !== undefined && mouse.button !== Qt.LeftButton) return
+        root.togglePopup()
+    }
 
     implicitWidth: row.implicitWidth
     implicitHeight: row.implicitHeight
@@ -64,5 +84,18 @@ Item {
         repeat: true
         triggeredOnStart: true
         onTriggered: statFile.reload()
+    }
+
+    MouseArea {
+        anchors.fill: parent
+        enabled: root.inFloatingPanel
+        cursorShape: Qt.PointingHandCursor
+        onClicked: function(mouse) { root.activate(mouse) }
+    }
+
+    SystemMonitorPopup {
+        anchorItem: root
+        open: root.popupOpen && !root.inFloatingPanel
+        onCloseRequested: root.closePopup()
     }
 }

@@ -5,15 +5,15 @@ import "../components"
 
 Item {
     id: root
+    property var shellState: null
     property bool inFloatingPanel: false
     property string netLabel: "net"
     property string netValue: "--"
     property bool connected: false
 
     function activate(mouse) {
-        if (poll.running)
-            return
-        poll.running = true
+        if (mouse && mouse.button !== undefined && mouse.button !== Qt.LeftButton) return
+        if (root.shellState) root.shellState.togglePopup("sysmon")
     }
 
     function splitTerse(line) {

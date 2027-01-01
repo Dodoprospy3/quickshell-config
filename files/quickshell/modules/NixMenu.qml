@@ -37,8 +37,19 @@ Item {
         if (root.shellState) root.shellState.openPopup("settings")
     }
 
+    function openClipboard() {
+        root.closeMenu()
+        if (root.shellState) root.shellState.openPopup("clip")
+    }
+
     readonly property var menuItems: [
         { label: "settings", action: "settings" },
+        { label: "clipboard", action: "clip" },
+        { label: "screenshot", cmd: ["flameshot", "gui"] },
+        { label: "terminal", cmd: ["ghostty"] },
+        { label: "files", cmd: ["dolphin"] },
+        { label: "lock", cmd: ["hyprlock"] },
+        { label: "reload hyprland", cmd: ["hyprctl", "reload"] },
         { label: "rebuild system", cmd: ["ghostty", "-e", "sudo", "nixos-rebuild", "switch", "--flake", "/etc/nixos"] }
     ]
 
@@ -94,7 +105,7 @@ Item {
         anchor.rect.x: 0
         anchor.rect.y: root.height + 6
         anchor.adjustment: PopupAdjustment.Slide | PopupAdjustment.Flip
-        implicitWidth: 148
+        implicitWidth: 172
         implicitHeight: menuCol.implicitHeight + 8
         color: "transparent"
 
@@ -155,6 +166,8 @@ Item {
                             onPressed: {
                                 if (actionItem.modelData.action === "settings")
                                     root.openSettings()
+                                else if (actionItem.modelData.action === "clip")
+                                    root.openClipboard()
                                 else
                                     root.runAction(actionItem.modelData.cmd)
                             }

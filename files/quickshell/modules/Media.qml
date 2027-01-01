@@ -4,7 +4,11 @@ import "../components"
 
 Item {
     id: root
+    property var shellState: null
     property bool inFloatingPanel: false
+    property bool localPopupOpen: false
+
+    readonly property bool popupOpen: shellState ? shellState.activePopup === "media" : localPopupOpen
 
     readonly property var activePlayer: {
         const list = Mpris.players && Mpris.players.values ? Mpris.players.values : []
@@ -28,6 +32,16 @@ Item {
         return icon + " " + (artist ? artist + " - " + title : title)
     }
 
+    function togglePopup() {
+        if (shellState) shellState.togglePopup("media")
+        else localPopupOpen = !localPopupOpen
+    }
+
+    function closePopup() {
+        if (shellState) shellState.closePopups("media")
+        else localPopupOpen = false
+    }
+
     Text {
         id: mediaText
         anchors.centerIn: parent
@@ -42,10 +56,18 @@ Item {
     }
 
     function activate(mouse) {
-        if (!root.activePlayer) return
-        if (mouse.button === Qt.LeftButton) root.activePlayer.togglePlaying()
-        else if (mouse.button === Qt.RightButton) root.activePlayer.next()
-        else if (mouse.button === Qt.MiddleButton) root.activePlayer.previous()
+        if (!root.activePlayer && !root.inFloatingPanel) return
+        const button = mouse && mouse.button !== undefined ? mouse.button : Qt.LeftButton
+        if (root.inFloatingPanel) {
+            if (!root.activePlayer) return
+            if (button === Qt.LeftButton) root.activePlayer.togglePlaying()
+            else if (button === Qt.RightButton) root.activePlayer.next()
+            else if (button === Qt.MiddleButton) root.activePlayer.previous()
+            return
+        }
+        if (button === Qt.LeftButton) root.togglePopup()
+        else if (button === Qt.RightButton) root.activePlayer.next()
+        else if (button === Qt.MiddleButton) root.activePlayer.previous()
     }
 
     MouseArea {
@@ -54,5 +76,12 @@ Item {
         acceptedButtons: Qt.LeftButton | Qt.MiddleButton | Qt.RightButton
         cursorShape: Qt.PointingHandCursor
         onClicked: function(mouse) { root.activate(mouse) }
+    }
+
+    MediaPopup {
+        anchorItem: root
+        player: root.activePlayer
+        open: root.popupOpen && !root.inFloatingPanel && root.visible
+        onCloseRequested: root.closePopup()
     }
 }

@@ -7,19 +7,22 @@ QtObject {
     id: root
 
     readonly property int barHeight: Theme.barHeight
-    readonly property var defaultLayoutOrder: ["media", "tray", "kbd", "audio", "memory", "cpu", "network", "battery"]
-    readonly property var detachableModules: ["workspaces", "clock", "media", "tray", "kbd", "audio", "memory", "cpu", "network", "battery"]
+    readonly property var defaultLayoutOrder: ["notify", "media", "weather", "clip", "tray", "kbd", "audio", "memory", "cpu", "network", "battery"]
+    readonly property var detachableModules: ["workspaces", "clock", "notify", "media", "weather", "clip", "tray", "kbd", "audio", "memory", "cpu", "network", "battery"]
     readonly property var defaultPositions: ({
         workspaces: { x: 24, y: 72 },
         clock: { x: 24, y: 118 },
         media: { x: 24, y: 164 },
-        tray: { x: 24, y: 210 },
-        kbd: { x: 24, y: 256 },
-        audio: { x: 24, y: 302 },
-        memory: { x: 24, y: 348 },
-        cpu: { x: 24, y: 394 },
-        network: { x: 24, y: 440 },
-        battery: { x: 24, y: 486 }
+        notify: { x: 24, y: 210 },
+        weather: { x: 24, y: 256 },
+        clip: { x: 24, y: 302 },
+        tray: { x: 24, y: 348 },
+        kbd: { x: 24, y: 394 },
+        audio: { x: 24, y: 440 },
+        memory: { x: 24, y: 486 },
+        cpu: { x: 24, y: 532 },
+        network: { x: 24, y: 578 },
+        battery: { x: 24, y: 624 }
     })
 
     property var layoutOrder: sanitizeOrder(defaultLayoutOrder)
@@ -189,19 +192,22 @@ QtObject {
 
         adapter: JsonAdapter {
             id: store
-            property var layoutOrder: ["media", "tray", "kbd", "audio", "memory", "cpu", "network", "battery"]
+            property var layoutOrder: ["notify", "media", "weather", "clip", "tray", "kbd", "audio", "memory", "cpu", "network", "battery"]
             property var detached: []
             property var positions: ({
                 workspaces: { x: 24, y: 72 },
                 clock: { x: 24, y: 118 },
                 media: { x: 24, y: 164 },
-                tray: { x: 24, y: 210 },
-                kbd: { x: 24, y: 256 },
-                audio: { x: 24, y: 302 },
-                memory: { x: 24, y: 348 },
-                cpu: { x: 24, y: 394 },
-                network: { x: 24, y: 440 },
-                battery: { x: 24, y: 486 }
+                notify: { x: 24, y: 210 },
+                weather: { x: 24, y: 256 },
+                clip: { x: 24, y: 302 },
+                tray: { x: 24, y: 348 },
+                kbd: { x: 24, y: 394 },
+                audio: { x: 24, y: 440 },
+                memory: { x: 24, y: 486 },
+                cpu: { x: 24, y: 532 },
+                network: { x: 24, y: 578 },
+                battery: { x: 24, y: 624 }
             })
         }
     }

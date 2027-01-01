@@ -5,9 +5,16 @@ import "../components"
 
 Item {
     id: root
+    property var shellState: null
+    property bool inFloatingPanel: false
     property real usedGb: 0
     property int memPct: 0
     property bool ready: false
+
+    function activate(mouse) {
+        if (mouse && mouse.button !== undefined && mouse.button !== Qt.LeftButton) return
+        if (root.shellState) root.shellState.togglePopup("sysmon")
+    }
 
     implicitWidth: row.implicitWidth
     implicitHeight: row.implicitHeight
@@ -64,5 +71,12 @@ Item {
         repeat: true
         triggeredOnStart: true
         onTriggered: memFile.reload()
+    }
+
+    MouseArea {
+        anchors.fill: parent
+        enabled: root.inFloatingPanel
+        cursorShape: Qt.PointingHandCursor
+        onClicked: function(mouse) { root.activate(mouse) }
     }
 }

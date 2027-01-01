@@ -89,6 +89,12 @@ QtObject {
     property int radius: 5
     property int barHeight: 38
 
+    // Wallpaper (saved to appearance.json and applied with awww)
+    property string wallpaper: ""
+    property string wallpaperFit: "crop"
+    property bool wallpaperApplied: false
+    readonly property string wallpaperDir: "/home/adam/pictures/wallpapers/"
+
     // Hyprland appearance (saved to appearance.json and ~/.config/hypr/hyprland.lua)
     property int gaps: 4
     property int gapsIn: 2
@@ -98,6 +104,11 @@ QtObject {
     property bool shadow: false
     property bool animations: false
     property real inactiveOpacity: 1.0
+
+    // Floating window title bars (hyprbars plugin, saved to hyprland.lua)
+    property bool titleBars: true
+    property int titleBarHeight: 28
+    property bool titleBarShowTitle: true
     readonly property int barGap: 0
     readonly property int barBorderWidth: 1
     readonly property string fontFamily: "monospace"
@@ -167,6 +178,11 @@ QtObject {
         store.shadow = root.shadow
         store.animations = root.animations
         store.inactiveOpacity = root.inactiveOpacity
+        store.titleBars = root.titleBars
+        store.titleBarHeight = root.titleBarHeight
+        store.titleBarShowTitle = root.titleBarShowTitle
+        store.wallpaper = root.wallpaper
+        store.wallpaperFit = root.wallpaperFit
         configFile.writeAdapter()
         root.saving = false
         hyprTimer.restart()
@@ -191,7 +207,17 @@ QtObject {
                 shadow: root.shadow,
                 animations: root.animations,
                 inactiveOpacity: root.inactiveOpacity,
-                activeBorder: [String(root.accentTeal), String(root.accentCyan)]
+                activeBorder: [String(root.accentTeal), String(root.accentCyan)],
+                titleBars: root.titleBars,
+                titleBarHeight: root.titleBarHeight,
+                titleBarShowTitle: root.titleBarShowTitle,
+                barColor: String(root.bgBar),
+                textSubtle: String(root.textSubtle),
+                textPrimary: String(root.textPrimary),
+                critical: String(root.critical),
+                warn: String(root.warn),
+                accentGlow: String(root.accentGlow),
+                bgWindow: String(root.bgWindow)
             }
             hyprSave.command = ["python3", Quickshell.env("HOME") + "/.config/quickshell/scripts/save-hypr.py", JSON.stringify(data)]
             hyprSave.running = true
@@ -245,7 +271,49 @@ QtObject {
         root.shadow = store.shadow
         root.animations = store.animations
         root.inactiveOpacity = store.inactiveOpacity
+        if (typeof store.titleBars === "boolean") root.titleBars = store.titleBars
+        if (store.titleBarHeight >= 12) root.titleBarHeight = store.titleBarHeight
+        if (typeof store.titleBarShowTitle === "boolean") root.titleBarShowTitle = store.titleBarShowTitle
+        if (typeof store.wallpaper === "string") root.wallpaper = store.wallpaper
+        if (store.wallpaperFit === "crop" || store.wallpaperFit === "fit" || store.wallpaperFit === "stretch") root.wallpaperFit = store.wallpaperFit
+        if (!root.wallpaperApplied && root.wallpaper.length > 0) {
+            root.wallpaperApplied = true
+            root.applyWallpaper(root.wallpaper)
+        }
         if (root.mode !== root.syncedThemeMode) root.runThemeScript()
+    }
+
+    function shellQuote(s) {
+        return "'" + String(s).replace(/'/g, "'\\''") + "'"
+    }
+
+    function applyWallpaper(path) {
+        const p = String(path || "")
+        if (p.length === 0) return
+        const fit = root.wallpaperFit || "crop"
+        const cmd = "for i in $(seq 1 30); do awww img --resize " + fit + " " + root.shellQuote(p) + " >/dev/null 2>&1 && exit 0; sleep 0.4; done"
+        wallpaperProc.command = ["sh", "-c", cmd]
+        wallpaperProc.running = true
+    }
+
+    function setWallpaper(path) {
+        const p = String(path || "")
+        if (p.length === 0) return
+        root.wallpaper = p
+        root.wallpaperApplied = true
+        root.applyWallpaper(p)
+        root.save()
+    }
+
+    function setWallpaperFit(fit) {
+        if (fit !== "crop" && fit !== "fit" && fit !== "stretch") return
+        root.wallpaperFit = fit
+        if (root.wallpaper.length > 0) root.applyWallpaper(root.wallpaper)
+        root.save()
+    }
+
+    property Process wallpaperProc: Process {
+        id: wallpaperProc
     }
 
     property FileView configFile: FileView {
@@ -276,6 +344,11 @@ QtObject {
             property bool shadow: false
             property bool animations: false
             property real inactiveOpacity: 1.0
+            property bool titleBars: true
+            property int titleBarHeight: 28
+            property bool titleBarShowTitle: true
+            property string wallpaper: ""
+            property string wallpaperFit: "crop"
 
             // Apply values as soon as the file is parsed.
             onModeChanged: root.syncFromStore()
@@ -294,6 +367,11 @@ QtObject {
             onShadowChanged: root.syncFromStore()
             onAnimationsChanged: root.syncFromStore()
             onInactiveOpacityChanged: root.syncFromStore()
+            onTitleBarsChanged: root.syncFromStore()
+            onTitleBarHeightChanged: root.syncFromStore()
+            onTitleBarShowTitleChanged: root.syncFromStore()
+            onWallpaperChanged: root.syncFromStore()
+            onWallpaperFitChanged: root.syncFromStore()
         }
     }
 }

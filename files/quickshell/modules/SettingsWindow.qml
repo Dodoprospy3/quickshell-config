@@ -13,8 +13,12 @@ FloatingWindow {
     readonly property var pages: [
         { id: "wifi", label: "Wi-Fi" },
         { id: "bluetooth", label: "Bluetooth" },
+        { id: "notify", label: "Notifications" },
         { id: "sound", label: "Sound" },
+        { id: "wallpaper", label: "Wallpaper" },
+        { id: "windows", label: "Windows" },
         { id: "appearance", label: "Appearance" },
+        { id: "keys", label: "Keybinds" },
         { id: "system", label: "System" }
     ]
 
@@ -127,8 +131,12 @@ FloatingWindow {
 
                 WifiPage { }
                 BluetoothPage { }
+                NotificationsPage { }
                 AudioPage { }
+                WallpaperPage { }
+                WindowsPage { }
                 AppearancePage { }
+                KeybindsPage { }
                 SystemPage { }
             }
         }

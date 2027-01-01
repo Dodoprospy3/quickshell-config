@@ -436,21 +436,56 @@ hl.window_rule({
 })
 
 -- BEGIN quickshell appearance (managed by Settings; edits here are overwritten)
+local qs_loaded_hyprbars = false
+for _, qs_plugin in pairs(hl.get_loaded_plugins and hl.get_loaded_plugins() or {}) do
+    if qs_plugin.name == "hyprbars" then qs_loaded_hyprbars = true end
+end
+if not qs_loaded_hyprbars and hl.plugin and hl.plugin.load then
+    hl.plugin.load("/run/current-system/sw/lib/libhyprbars.so")
+end
 hl.config({
     general = {
-        gaps_in = 0,
-        gaps_out = 0,
-        border_size = 0,
+        gaps_in = 5,
+        gaps_out = 6,
+        border_size = 2,
         col = {
-            active_border = { colors = {"#458588", "#076678"}, angle = 45 },
+            active_border = { colors = {"#326e5f", "#275d73"}, angle = 45 },
         },
     },
     decoration = {
         rounding = 0,
-        inactive_opacity = 1,
+        inactive_opacity = 0.9,
         shadow = { enabled = true },
         blur = { enabled = true },
     },
     animations = { enabled = true },
+    plugin = {
+        hyprbars = {
+            enabled = true,
+            bar_height = 28,
+            bar_title_enabled = true,
+            bar_text_font = "monospace",
+            bar_text_size = 11,
+            bar_text_align = "left",
+            bar_text_weight = 600,
+            bar_padding = 8,
+            bar_button_padding = 5,
+            bar_part_of_window = true,
+            bar_precedence_over_border = false,
+            bar_blur = false,
+            bar_color = "rgba(1f1f28e6)",
+            col = { text = "rgb(dcd7ba)" },
+        },
+    },
 })
+if hl.plugin and hl.plugin.hyprbars then
+    if hl.plugin.hyprbars.add_button then
+        hl.plugin.hyprbars.add_button({ bg_color = "rgb(e46876)", fg_color = "rgb(1f1f28)", size = 12, icon = "×", action = [[hyprctl dispatch 'hl.dsp.window.close()']] })
+        hl.plugin.hyprbars.add_button({ bg_color = "rgb(e6c384)", fg_color = "rgb(1f1f28)", size = 12, icon = "⇄", action = [[hyprctl dispatch 'hl.dsp.window.float({ action = "toggle" })']] })
+        hl.plugin.hyprbars.add_button({ bg_color = "rgb(d99a5b)", fg_color = "rgb(1f1f28)", size = 12, icon = "⛶", action = [[hyprctl dispatch 'hl.dsp.window.fullscreen({ mode = "maximized" })']] })
+    end
+end
+hl.window_rule({ name = "qs-no-titlebar-on-tiled", match = { float = false }, ["hyprbars:no_bar"] = true })
+hl.window_rule({ name = "qs-titlebar-focused", match = { float = true, focus = true }, ["hyprbars:bar_color"] = "rgb(326e5f)", ["hyprbars:title_color"] = "rgb(dcd7ba)" })
+hl.window_rule({ name = "qs-titlebar-unfocused", match = { float = true, focus = false }, ["hyprbars:bar_color"] = "rgba(1f1f28e6)", ["hyprbars:title_color"] = "rgb(c8c093)" })
 -- END quickshell appearance

@@ -13,6 +13,19 @@ This is a starting configuration for your existing `~/.config/quickshell/shell.q
 - Layout order, detached state and floating positions are written to
   `~/.config/quickshell/functional-shell.json`.
 
+## Additional features
+
+- Wallpapers can be picked in Settings > Wallpaper. The picker reads
+  `/home/adam/pictures/wallpapers/` (a symlink to
+  `/home/adam/pictures/walls/wallpapers`) and applies picks with
+  `awww`. The current choice is saved in `appearance.json`.
+- Hyprbars (loaded from the NixOS store) shows title bars only on floating
+  windows. Tiled windows have no title bar.
+- The bar has a weather module, a notification count from SwayNotificationCenter,
+  a clipboard history, media details, a system monitor popup and more.
+- The Settings window has Wi-Fi, Bluetooth, Notifications, Sound, Wallpaper,
+  Windows, Appearance, Keybinds and System pages.
+
 ## Install
 
 Back up your current config first:
