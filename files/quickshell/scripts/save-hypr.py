@@ -84,11 +84,7 @@ def main():
 
     block = "\n".join([
         BEGIN,
-        "local qs_loaded_hyprbars = false",
-        'for _, qs_plugin in pairs(hl.get_loaded_plugins and hl.get_loaded_plugins() or {}) do',
-        '    if qs_plugin.name == "hyprbars" then qs_loaded_hyprbars = true end',
-        "end",
-        "if not qs_loaded_hyprbars and hl.plugin and hl.plugin.load then",
+        "if hl.plugin and hl.plugin.load then",
         '    hl.plugin.load("%s")' % HYPRBARS_PATH,
         "end",
         "hl.config({",
